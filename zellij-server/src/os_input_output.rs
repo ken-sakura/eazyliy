@@ -387,10 +387,8 @@ pub trait ServerOsApi: Send + Sync {
         default_editor: Option<PathBuf>,
         pane_env: &PaneEnv,
     ) -> Result<(u32, Box<dyn AsyncReader>, Option<u32>)>;
-    // reserves a terminal id without actually opening a terminal
-    fn reserve_terminal_id(&self) -> Result<u32> {
-        unimplemented!()
-    }
+    /// Reserves a terminal id without actually opening a terminal.
+    fn reserve_terminal_id(&self) -> Result<u32>;
     /// Write bytes to the standard input of the virtual terminal referred to by `terminal_id`.
     fn write_to_tty_stdin(&self, terminal_id: u32, buf: &[u8]) -> Result<usize>;
     /// Wait until all output written to the terminal has been transmitted.

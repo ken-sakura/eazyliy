@@ -60,6 +60,9 @@ impl ServerOsApi for FakeInputOutput {
     ) -> Result<(u32, Box<dyn AsyncReader>, Option<u32>)> {
         unimplemented!()
     }
+    fn reserve_terminal_id(&self) -> Result<u32> {
+        unimplemented!()
+    }
     fn write_to_tty_stdin(&self, _id: u32, _buf: &[u8]) -> Result<usize> {
         unimplemented!()
     }
@@ -20040,6 +20043,9 @@ impl ServerOsApi for RecordingOsApi {
         _default_editor: Option<PathBuf>,
         _pane_env: &crate::os_input_output::PaneEnv,
     ) -> Result<(u32, Box<dyn AsyncReader>, Option<u32>)> {
+        unimplemented!()
+    }
+    fn reserve_terminal_id(&self) -> Result<u32> {
         unimplemented!()
     }
     fn write_to_tty_stdin(&self, id: u32, buf: &[u8]) -> Result<usize> {

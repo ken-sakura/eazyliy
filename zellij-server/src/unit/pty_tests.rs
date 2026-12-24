@@ -65,6 +65,9 @@ impl ServerOsApi for MockOsApi {
     ) -> anyhow::Result<(u32, Box<dyn AsyncReader>, Option<u32>)> {
         unimplemented!()
     }
+    fn reserve_terminal_id(&self) -> anyhow::Result<u32> {
+        unimplemented!()
+    }
     fn write_to_tty_stdin(&self, _: u32, buf: &[u8]) -> anyhow::Result<usize> {
         Ok(buf.len())
     }

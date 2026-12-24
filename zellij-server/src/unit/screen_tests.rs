@@ -212,6 +212,9 @@ impl ServerOsApi for FakeInputOutput {
     ) -> Result<(u32, Box<dyn AsyncReader>, Option<u32>)> {
         unimplemented!()
     }
+    fn reserve_terminal_id(&self) -> Result<u32> {
+        unimplemented!()
+    }
     fn write_to_tty_stdin(&self, id: u32, buf: &[u8]) -> Result<usize> {
         self.tty_stdin_bytes
             .lock()

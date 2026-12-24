@@ -79,6 +79,9 @@ impl ServerOsApi for MockServerOsApi {
     ) -> Result<(u32, Box<dyn AsyncReader>, Option<u32>)> {
         unimplemented!()
     }
+    fn reserve_terminal_id(&self) -> Result<u32> {
+        unimplemented!()
+    }
     fn write_to_tty_stdin(&self, terminal_id: u32, buf: &[u8]) -> Result<usize> {
         let behavior = self
             .write_behavior

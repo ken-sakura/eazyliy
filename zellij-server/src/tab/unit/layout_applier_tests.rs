@@ -52,6 +52,10 @@ impl ServerOsApi for FakeInputOutput {
         unimplemented!()
     }
 
+    fn reserve_terminal_id(&self) -> Result<u32> {
+        unimplemented!()
+    }
+
     fn write_to_tty_stdin(&self, _id: u32, _buf: &[u8]) -> Result<usize> {
         unimplemented!()
     }
