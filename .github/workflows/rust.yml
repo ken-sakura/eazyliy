@@ -293,3 +293,40 @@ jobs:
 
       - name: Check Format
         run: cargo xtask format --check
+
+  clippy:
+    name: Clippy
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Protoc
+        shell: bash
+        run: |
+          asset=protoc-23.4-linux-x86_64.zip
+          curl -sSfL -o "$RUNNER_TEMP/protoc.zip" "https://github.com/protocolbuffers/protobuf/releases/download/v23.4/$asset"
+          unzip -q -o "$RUNNER_TEMP/protoc.zip" -d "$RUNNER_TEMP/protoc"
+          echo "$RUNNER_TEMP/protoc/bin" >> "$GITHUB_PATH"
+
+      - name: Setup toolchain
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          components: clippy
+          rustflags: ""
+
+      - name: Run Clippy
+        run: cargo clippy -p zellij-server --lib --no-deps
+
+  dependency-audit:
+    name: Dependency Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run cargo-deny advisories & sources check
+        uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check advisories sources
+
